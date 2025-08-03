@@ -23,6 +23,11 @@ const App = () => {
       } catch (err) {
         console.error(err);
         setCountries([]);
+        setStates([]);
+        setCities([]);
+        setSelectedCountry('');
+        setSelectedState('');
+        setSelectedCity('');
         setError('Failed to fetch countries.');
       }
     };
@@ -37,13 +42,13 @@ const App = () => {
     setStates([]);
     setCities([]);
     try {
-      setError(null); // Reset error state
+      setError(null);
       const response = await axios.get(
-        `https://crio-location-selector.onrender.com/country=${country}/states`
-      ); // Corrected endpoint
+        `https://crio-location-selector.onrender.com/states?country=${country}`
+      );
       setStates(response.data);
     } catch (err) {
-      console.error(err); // Log the error for debugging
+      console.error(err);
       setStates([]);
       setError('Failed to fetch states.');
     }
@@ -55,13 +60,13 @@ const App = () => {
     setSelectedCity('');
     setCities([]);
     try {
-      setError(null); // Reset error state
+      setError(null);
       const response = await axios.get(
-        `https://crio-location-selector.onrender.com/country=${selectedCountry}/state=${state}/cities`
-      ); // Corrected endpoint
+        `https://crio-location-selector.onrender.com/cities?country=${selectedCountry}&state=${state}`
+      );
       setCities(response.data);
     } catch (err) {
-      console.error(err); // Log the error for debugging
+      console.error(err);
       setCities([]);
       setError('Failed to fetch cities.');
     }
@@ -84,11 +89,12 @@ const App = () => {
           disabled={error === 'Failed to fetch countries.'}
         >
           <option value="" key="select-country">Select Country</option>
-          {countries.map((country) => (
-            <option key={country} value={country}>
-              {country}
-            </option>
-          ))}
+          {countries.length > 0 &&
+            countries.map((country) => (
+              <option key={country} value={country}>
+                {country}
+              </option>
+            ))}
         </select>
 
         {/* State Dropdown */}
@@ -99,11 +105,12 @@ const App = () => {
           style={{ height: '30px' }}
         >
           <option value="" key="select-state">Select State</option>
-          {states.map((state) => (
-            <option key={state} value={state}>
-              {state}
-            </option>
-          ))}
+          {states.length > 0 &&
+            states.map((state) => (
+              <option key={state} value={state}>
+                {state}
+              </option>
+            ))}
         </select>
 
         {/* City Dropdown */}
@@ -114,11 +121,12 @@ const App = () => {
           style={{ height: '30px' }}
         >
           <option value="" key="select-city">Select City</option>
-          {cities.map((city) => (
-            <option key={city} value={city}>
-              {city}
-            </option>
-          ))}
+          {cities.length > 0 &&
+            cities.map((city) => (
+              <option key={city} value={city}>
+                {city}
+              </option>
+            ))}
         </select>
       </div>
 
